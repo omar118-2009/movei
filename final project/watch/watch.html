@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" as="style">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" as="style">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="watch.css">
+    <title>Screen House - Movie Details</title>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar-custom">
+        <div class="nav-brand">
+            <h3>Screen <span>House</span></h3>
+        </div>
+        <ul class="nav-links">
+           <li><a href="../home/home.html">Home</a></li>
+           <li><a href="../filmes/film.html">Movies</a></li>
+          
+           <li><a href="../about/about.html">About</a></li>
+         <a href="../fave/fave.html"><li><i class="fa-regular fa-heart heart-icon"></i></li></a>  
+        </ul>
+    </nav>
+
+    <!-- Movie Hero Section -->
+    <section class="movie-hero" id="movieHero">
+        <div class="hero-background">
+            <img src="wallpaperflare.com_wallpaper (9).jpg" alt="Movie Background" id="heroBackground">
+            <div class="hero-overlay"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="movie-poster-large">
+                <img src="../postrs image/inception-leonardo-dicaprio-movie-posters-2400x3500-entertainment-movies-hd-art-wallpaper-preview.jpg" alt="Movie Poster" id="moviePoster">
+                <div class="quality-badge-large" id="qualityBadge">4K</div>
+            </div>
+            
+            <div class="movie-details-main">
+                <h1 class="movie-title-large" id="movieTitle">Inception</h1>
+                <div class="movie-meta-large">
+                    <span class="year" id="movieYear">2010</span>
+                    <span class="duration" id="movieDuration">148 min</span>
+                    <span class="genre" id="movieGenre">Sci-Fi / Thriller</span>
+                </div>
+                
+                <div class="rating-section">
+                    <div class="imdb-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <span id="imdbRating">8.8</span>
+                        <small>/10</small>
+                    </div>
+                    <div class="user-rating">
+                        <span>Your Rating:</span>
+                        <div class="star-rating" id="userRating">
+                            <i class="fa-regular fa-star" data-rating="1"></i>
+                            <i class="fa-regular fa-star" data-rating="2"></i>
+                            <i class="fa-regular fa-star" data-rating="3"></i>
+                            <i class="fa-regular fa-star" data-rating="4"></i>
+                            <i class="fa-regular fa-star" data-rating="5"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <p class="movie-description" id="movieDescription">
+                    A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.
+                </p>
+                
+                <div class="action-buttons">
+                    <button class="btn-primary" id="watchTrailerBtn">
+                        <i class="fa-solid fa-play"></i>
+                        Watch Trailer
+                    </button>
+                    <button class="btn-secondary" id="watchMovieBtn">
+                        <i class="fa-solid fa-film"></i>
+                        Watch Movie
+                    </button>
+                    <button class="btn-icon" id="addToWatchlistBtn">
+                        <i class="fa-regular fa-heart " id="heart"></i>
+                    </button>
+                    <button class="btn-icon" id="shareBtn">
+                        <i class="fa-solid fa-share"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Player Modal -->
+    <div class="video-modal" id="videoModal">
+        <div class="video-container">
+            <button class="close-video" id="closeVideoBtn">
+                <i class="fa-solid fa-times"></i>
+            </button>
+            <video controls id="movieVideo">
+                <source src="Inception (2010) Official Trailer #1 - Christopher Nolan Movie HD.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <!-- Movie Information Tabs -->
+    <section class="movie-info-section">
+        <div class="container">
+            <div class="info-tabs">
+                <button class="tab-btn active" data-tab="overview">Overview</button>
+                <button class="tab-btn" data-tab="cast">Cast</button>
+                <button class="tab-btn" data-tab="reviews">Reviews</button>
+                <button class="tab-btn" data-tab="details">Details</button>
+            </div>
+            
+            <div class="tab-content">
+                <!-- Overview Tab -->
+                <div class="tab-pane active" id="overview">
+                    <div class="overview-grid">
+                        <div class="plot-summary">
+                            <h3>Plot Summary</h3>
+                            <p id="plotSummary">
+                                Dom Cobb is a skilled thief, the absolute best in the dangerous art of extraction, stealing valuable secrets from deep within the subconscious during the dream state, when the mind is at its most vulnerable. Cobb's rare ability has made him a coveted player in this treacherous new world of corporate espionage, but it has also made him an international fugitive and cost him everything he has ever loved.
+                            </p>
+                        </div>
+                        
+                        <div class="movie-stats">
+                            <h3>Movie Stats</h3>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <span class="stat-label">Director:</span>
+                                    <span class="stat-value" id="director">Christopher Nolan</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Writer:</span>
+                                    <span class="stat-value" id="writer">Christopher Nolan</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Budget:</span>
+                                    <span class="stat-value" id="budget">$160 million</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Box Office:</span>
+                                    <span class="stat-value" id="boxOffice">$836.8 million</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Language:</span>
+                                    <span class="stat-value" id="language">English</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Country:</span>
+                                    <span class="stat-value" id="country">USA, UK</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cast Tab -->
+                <div class="tab-pane" id="cast">
+                    <h3>Main Cast</h3>
+                    <div class="cast-grid" id="castGrid">
+                        <!-- Cast members will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Reviews Tab -->
+                <div class="tab-pane" id="reviews">
+                    <div class="reviews-section">
+                        <div class="reviews-header">
+                            <h3>User Reviews</h3>
+                            <div class="reviews-stats">
+                                <div class="average-rating">
+                                    <span class="rating-number">4.4</span>
+                                    <div class="rating-stars">
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-regular fa-star"></i>
+                                    </div>
+                                    <span class="total-reviews">Based on 1,234 reviews</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Add Review Form -->
+                        <div class="add-review-form">
+                            <h4>Write a Review</h4>
+                            <div class="review-rating">
+                                <span>Your Rating:</span>
+                                <div class="star-rating" id="reviewRating">
+                                    <i class="fa-regular fa-star" data-rating="1"></i>
+                                    <i class="fa-regular fa-star" data-rating="2"></i>
+                                    <i class="fa-regular fa-star" data-rating="3"></i>
+                                    <i class="fa-regular fa-star" data-rating="4"></i>
+                                    <i class="fa-regular fa-star" data-rating="5"></i>
+                                </div>
+                            </div>
+                            <textarea placeholder="Write your review here..." id="reviewText" class="review-textarea"></textarea>
+                            <button class="submit-review-btn" id="submitReviewBtn">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                Submit Review
+                            </button>
+                        </div>
+                        
+                        <!-- Reviews List -->
+                        <div class="reviews-list" id="reviewsList">
+                            <!-- Reviews will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Details Tab -->
+                <div class="tab-pane" id="details">
+                    <div class="details-grid">
+                        <div class="technical-specs">
+                            <h3>Technical Specifications</h3>
+                            <div class="specs-list">
+                                <div class="spec-item">
+                                    <span class="spec-label">Runtime:</span>
+                                    <span class="spec-value">148 minutes</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">Aspect Ratio:</span>
+                                    <span class="spec-value">2.39 : 1</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">Sound Mix:</span>
+                                    <span class="spec-value">Dolby Digital, DTS</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">Color:</span>
+                                    <span class="spec-value">Color</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="production-info">
+                            <h3>Production Information</h3>
+                            <div class="production-list">
+                                <div class="production-item">
+                                    <span class="production-label">Production Companies:</span>
+                                    <span class="production-value">Warner Bros., Legendary Entertainment</span>
+                                </div>
+                                <div class="production-item">
+                                    <span class="production-label">Distributors:</span>
+                                    <span class="production-value">Warner Bros. Pictures</span>
+                                </div>
+                                <div class="production-item">
+                                    <span class="production-label">Release Date:</span>
+                                    <span class="production-value">July 16, 2010</span>
+                                </div>
+                                <div class="production-item">
+                                    <span class="production-label">MPAA Rating:</span>
+                                    <span class="production-value">PG-13</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Movies -->
+    <section class="related-movies-section">
+        <div class="container">
+            <h3>You Might Also Like</h3>
+            <div class="related-movies-grid" id="relatedMoviesGrid">
+                <!-- Related movies will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h4>Screen <span>House</span></h4>
+                <p>Your ultimate destination for the best movies and entertainment</p>
+            </div>
+            <div class="footer-links">
+                <div class="link-group">
+                    <h5>Quick Links</h5>
+                    <a href="#">Home</a>
+                    <a href="#">Movies</a>
+                    <a href="#">TV Shows</a>
+                </div>
+                <div class="link-group">
+                    <h5>Support</h5>
+                    <a href="#">Help Center</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Screen House. All rights reserved</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="watch.js"></script>
+</body>
+</html>
